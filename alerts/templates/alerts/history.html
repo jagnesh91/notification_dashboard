@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load tz %}
+<h2 class="text-xl font-bold mb-4">Alert History</h2>
+
+<form method="get" class="flex space-x-4 mb-6">
+    <select name="title" class="border p-2 rounded">
+        <option value="">All Titles</option>
+        {% for title in titles %}
+        <option value="{{ title }}" {% if title == selected_title %}selected{% endif %}>
+            {{ title }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <input type="date" name="start" value="{{ start_date }}" class="border p-2 rounded">
+    <input type="date" name="end" value="{{ end_date }}" class="border p-2 rounded">
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Filter</button>
+</form>
+
+<table class="table-auto w-full border-collapse">
+    <thead>
+        <tr>
+            <th class="border p-2">Alert</th>
+            <th class="border p-2">Action</th>
+            <th class="border p-2">User</th>
+            <th class="border p-2">Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td class="border p-2">{{ log.alert.title }}</td>
+            <td class="border p-2">{{ log.action }}</td>
+            <td class="border p-2">{{ log.user }}</td>
+            <td class="border p-2">{{ log.timestamp|localtime|date:"d M Y, h:i A" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="border p-2 text-center">No logs found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+
+
+
+

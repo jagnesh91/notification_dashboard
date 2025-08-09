@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>System Alerts</h2>
+<div id="alert-container">
+    {% for alert in alerts %}
+        <div class="alert-box border p-3 rounded mb-3 shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    <strong>{{ alert.title }}</strong><br>
+                    <small>{{ alert.message }}</small><br>
+                    <span class="badge bg-secondary">{{ alert.get_status_display }}</span>
+                    {% if alert.handler %}
+                        <span class="text-muted ms-2">Handled by: {{ alert.handler.username }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <form method="post" action="{% url 'update_alert_status' alert.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="acknowledged">
+                    <button class="btn btn-outline-success btn-sm">Acknowledge</button>
+                </form>
+                <form method="post" action="{% url 'update_alert_status' alert.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="resolved">
+                    <button class="btn btn-outline-primary btn-sm">Resolve</button>
+                </form>
+                <form method="post" action="{% url 'update_alert_status' alert.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="ignored">
+                    <button class="btn btn-outline-danger btn-sm">Ignore</button>
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+
+

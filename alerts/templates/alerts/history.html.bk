@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+{% load tz %}
+
+<h2>Alert History</h2>
+
+<form method="get" class="mb-3">
+    <label for="after" class="form-label">Filter by date:</label>
+    <input type="date" name="after" id="after" value="{{ request.GET.after }}" class="form-control" style="max-width: 200px;">
+    <button class="btn btn-sm btn-outline-primary mt-2">Filter</button>
+</form>
+<form method="get" class="flex space-x-4 mb-6">
+    <div>
+        <label for="title">Alert Title:</label>
+        <select name="title" id="title" class="border p-2 rounded">
+            <option value="">All</option>
+            {% for title in titles %}
+                <option value="{{ title }}" {% if title == selected_title %}selected{% endif %}>
+                    {{ title }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label for="start">From:</label>
+        <input type="date" name="start" id="start" value="{{ start_date }}" class="border p-2 rounded">
+    </div>
+
+    <div>
+        <label for="end">To:</label>
+        <input type="date" name="end" id="end" value="{{ end_date }}" class="border p-2 rounded">
+    </div>
+
+    <div class="self-end">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Filter</button>
+    </div>
+</form>
+
+
+<table class="table table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>Alert</th>
+            <th>Action</th>
+            <th>User</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+            <tr>
+                 {% localtime on %}
+                    <td>{{ log.timestamp|date:"d M Y, h:i A" }}</td>
+                 {% endlocaltime %}
+                <td>{{ log.alert.title }}</td>
+                <td>{{ log.get_action_display }}</td>
+                <td>{{ log.user.username|default:"System" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="text-muted text-center">No logs found</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

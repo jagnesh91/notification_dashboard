@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+{% load tz %}
+<h2>System Alerts</h2>
+
+<!-- Filter Navigation -->
+<div class="mb-3">
+    <a href="?status=active" class="btn btn-sm {% if filter == 'active' %}btn-primary{% else %}btn-outline-primary{% endif %}">Active</a>
+    <a href="?status=acknowledged" class="btn btn-sm {% if filter == 'acknowledged' %}btn-success{% else %}btn-outline-success{% endif %}">Acknowledged</a>
+    <a href="?status=resolved" class="btn btn-sm {% if filter == 'resolved' %}btn-info{% else %}btn-outline-info{% endif %}">Resolved</a>
+    <a href="?status=ignored" class="btn btn-sm {% if filter == 'ignored' %}btn-danger{% else %}btn-outline-danger{% endif %}">Ignored</a>
+    <a href="{% url 'alert_logs_history' %}" class="nav-link">📜 Alert History</a>
+</div>
+
+<div id="alert-container">
+    {% if alerts %}
+        {% for alert in alerts %}
+            <div class="alert-box border p-3 rounded mb-3 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>{{ alert.title }}</strong><br>
+                        <small>{{ alert.message }}</small><br>
+                        <span class="badge bg-secondary">{{ alert.get_status_display }}</span>
+                        {% if alert.handler %}
+                            <span class="text-muted ms-2">Handled by: {{ alert.handler.username }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if alert.status != "resolved" and alert.status != "ignored" %}
+                <div class="d-flex gap-2">
+                    <form method="post" action="{% url 'update_alert_status' alert.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="acknowledged">
+                        <button class="btn btn-outline-success btn-sm">Acknowledge</button>
+                    </form>
+                    <form method="post" action="{% url 'update_alert_status' alert.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="resolved">
+                        <button class="btn btn-outline-primary btn-sm">Resolve</button>
+                    </form>
+                    <form method="post" action="{% url 'update_alert_status' alert.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="ignored">
+                        <button class="btn btn-outline-danger btn-sm">Ignore</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+            <div class="text-center text-muted mt-5">
+              <div style="font-size: 48px;">🔍</div>
+              <p class="mt-3 fs-5">No alerts found for this filter</p>
+            </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+

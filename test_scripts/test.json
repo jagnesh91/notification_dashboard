@@ -1,0 +1,91 @@
+{'type': 'block_actions', 
+'user': {'id': 'U08V5PBHMHR', 'username': 'jagneshn', 'name': 'jagneshn', 'team_id': 'T08V5PB9UKD'}, 
+'api_app_id': 'A08VAPXL29K', 
+'token': 'pqzHjOmgiEGG3sqQoWzfmORq', 
+'container': {'type': 'message', 'message_ts': '1749464405.231519', 'channel_id': 'C08VANQ5093', 'is_ephemeral': False}, 
+'trigger_id': '9021195261138.8991793334659.6841dccca5bf83530f1afc094f8032d6', 
+'team': {'id': 'T08V5PB9UKD', 'domain': 'jdashboardworkspace'}, 
+'enterprise': None, 
+'is_enterprise_install': False, 
+'channel': {'id': 'C08VANQ5093', 'name': 'alerts'}, 
+'message': {'user': 'U08VDQFDJN6', 
+            'type': 'message', 
+            'ts': '1749464405.231519', 
+            'bot_id': 'B08VDQFDJJE', 
+            'app_id': 'A08VAPXL29K', 
+            'text': 'Alert: Low Disk Space', 
+            'team': 'T08V5PB9UKD', 
+            'blocks': [
+                        {
+                        'type': 'section', 
+                        'block_id': 'cDdAw', 
+                        'text': {
+                                   'type': 'mrkdwn', 
+                                   'text': '*New Alert:*\n*Title:* Low Disk Space\n*Description:* Only 33.78% disk space remaining.', 
+                                   'verbatim': False
+                                 }
+                        }, 
+                        {'type': 'actions', 
+                        'block_id': '2Y79d', 
+                        'elements': [
+                                       {'type': 'button', 
+                                       'action_id': '8vTtx', 
+                                       'text': {
+                                                 'type': 'plain_text', 
+                                                 'text': 'Acknowledge', 
+                                                 'emoji': True
+                                                 }, 
+                                         'style': 'primary', 
+                                         'value': 'acknowledge:29'
+                                         }, 
+                                         {'type': 'button', 
+                                         'action_id': 'r+kF2', 
+                                         'text': 
+                                                {
+                                                'type': 'plain_text', 
+                                                'text': 'Ignore', 
+                                                'emoji': True
+                                                }, 
+                                          'style': 'danger', 
+                                          'value': 'ignore:29'}, 
+                                          {'type': 'button', 
+                                          'action_id': 'Y3ZVm', 
+                                          'text': 
+                                          {
+                                                 'type': 'plain_text', 
+                                                 'text': 'Resolve', 
+                                                 'emoji': True}, 
+                                          'value': 'resolve:29'
+                                         }, 
+                                         {'type': 'button', 
+                                         'action_id': 'coNHL', 
+                                         'text': {
+                                                   'type': 'plain_text', 
+                                                   'text': 'Close', 
+                                                   'emoji': True
+                                                   }, 
+                                         'value': 'close:29'}
+                                        ]
+                                      }
+                                      ]
+                                      }, 
+                                      'state': {
+                                      'values': {}
+                                      }, 
+                                      'response_url': 'https://hooks.slack.com/actions/T08V5PB9UKD/9021195256082/QXmRGGtGX6G3jk2T84hOS6wN', 
+                                      'actions': [
+                                      	            {
+                                      	            	'action_id': '8vTtx', 
+                                      	            	'block_id': '2Y79d', 
+                                      	            	'text': {
+                                      	            	           'type': 'plain_text', 
+                                      	            	           'text': 'Acknowledge', 
+                                      	            	           'emoji': True
+                                      	            	       }, 
+                                      	            	 'value': 'acknowledge:29', 
+                                      	            	'style': 'primary', 
+                                      	            'type': 'button', 
+                                      	        'action_ts': '1749464999.930037'
+                                      	    }
+                                      	]
+                                  }

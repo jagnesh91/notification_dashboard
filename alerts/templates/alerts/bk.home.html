@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>System Alerts</h2>
+    {% for alert in alerts %}
+        <div class="alert alert-{{ alert.severity }} d-flex justify-content-between align-items-center">
+            <div>
+                <strong>{{ alert.title }}</strong><br>
+                <small>{{ alert.message }}</small><br>
+                <small class="text-muted">Updated: {{ alert.updated_at|date:"Y-m-d H:i" }}</small>
+            </div>
+            <form method="post" action="{% url 'acknowledge_alert' alert.id %}">
+                {% csrf_token %}
+                <button class="btn btn-outline-secondary btn-sm" type="submit">Acknowledge</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>No active alerts.</p>
+    {% endfor %}
+{% endblock %}
+
+
+
+

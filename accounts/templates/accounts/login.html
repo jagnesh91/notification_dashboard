@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load form_filters %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-sm p-4" style="min-width: 350px; max-width: 450px; width: 100%;">
+    <h3 class="card-title text-center mb-4">Login to Dashboard</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="id_username" class="form-label">Username</label>
+        {{ form.username|add_class:"form-control" }}
+      </div>
+      <div class="mb-3">
+        <label for="id_password" class="form-label">Password</label>
+        {{ form.password|add_class:"form-control" }}
+      </div>
+
+      {% if form.errors %}
+      <div class="alert alert-danger">
+        Invalid username or password.
+      </div>
+      {% endif %}
+
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

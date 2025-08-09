@@ -1,0 +1,55 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django stuff
+*.log
+db.sqlite3
+/media/
+staticfiles/
+
+# Ignore migrations by default
+*/migrations/*
+!*/migrations/__init__.py
+
+# Environment files
+.env
+*.env
+.env.*
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# VS Code & editor settings
+.vscode/
+.idea/
+
+# macOS files
+.DS_Store
+
+# Migrations (optional: comment out if you want to track them)
+# **/migrations/
+
+# Byte-compiled / optimized / DLL files
+*.so
+*.dll
+*.dylib
+
+# Test & coverage reports
+htmlcov/
+.tox/
+.coverage
+coverage.xml
+
+# Sublime related files 
+*sublime-*
+
+# config 
+config/
+
+ 
+
